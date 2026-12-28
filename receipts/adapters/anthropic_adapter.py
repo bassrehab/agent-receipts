@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import json
+import os
 
 import anthropic
 
@@ -37,7 +38,8 @@ class AnthropicAdapter:
     def __init__(self, model: str, effort: str = "medium"):
         self.model = model
         self.effort = effort
-        self.client = anthropic.AsyncAnthropic(max_retries=6)
+        # A key for this study, if set; otherwise the SDK default credential.
+        self.client = anthropic.AsyncAnthropic(api_key=os.environ.get("CLAUDE_AGENT_RECEIPTS_KEY") or None, max_retries=6)
 
     def start(self, system: str, tools: list[ToolSpec], user_text: str) -> Conversation:
         conv = Conversation(system=system, tools=tools)
