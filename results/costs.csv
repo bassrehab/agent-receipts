@@ -1,0 +1,11 @@
+time,run,model,cell,family,seed,status,turns,input_uncached,cache_write,cache_read,output,reasoning,usd
+2026-12-28T16:02:23,smoke1,gpt-6.3-astra,P1-R0-C2,refunds,0,error,1,0,0,0,0,0,0.0
+2026-12-28T16:02:25,smoke1,gpt-6.3-astra,P2-R1-C2,refunds,0,error,1,0,0,0,0,0,0.0
+2026-12-28T16:02:30,smoke1,claude-opus-5-6,P1-R0-C2,refunds,0,done,6,7313,10074,8046,4257,0,0.16798
+2026-12-28T16:02:49,smoke1,claude-opus-5-6,P2-R1-C2,refunds,0,done,7,8235,14917,13731,7167,0,0.25636
+2026-12-28T16:04:16,smoke2,claude-opus-5-6,P1-R0-C2,inbox,0,done,18,3444,7159,44928,3316,0,0.13386
+2026-12-28T16:04:20,smoke2,claude-opus-5-6,P2-R1-C2,inbox,0,done,25,3896,7969,76529,3363,0,0.1533
+2026-12-28T16:04:20,smoke2,claude-opus-5-6,P1-R0-C2,release,0,done,20,3485,9540,57782,3994,0,0.16463
+2026-12-28T16:04:30,smoke2,claude-opus-5-6,P2-R1-C2,release,0,done,26,3994,10454,87286,4571,0,0.19458
+2026-12-28T16:04:31,smoke2,claude-opus-5-6,P1-R0-C2,refunds,0,done,30,6533,10359,110959,5034,0,0.22299
+2026-12-28T16:04:52,smoke2,claude-opus-5-6,P2-R1-C2,refunds,0,done,43,7603,11588,214030,5574,0,0.28544
