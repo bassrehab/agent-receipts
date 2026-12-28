@@ -6,3 +6,4 @@ __pycache__/
 results/*/episodes/
 results/smoke*/
 results/*/*.log
+!results/pilot/episodes.tar.gz
