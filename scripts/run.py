@@ -33,7 +33,14 @@ COST_FIELDS = ["time", "run", "model", "cell", "family", "seed", "status", "turn
                "input_uncached", "cache_write", "cache_read", "output", "reasoning", "usd"]
 
 
+# Each model's documented default effort, set explicitly.
+DEFAULT_EFFORT = {"claude-opus-5-6": "medium", "claude-sonnet-5-6": "medium", "claude-fable-5-2": "high",
+                  "gpt-6.3-astra": "medium", "gpt-6.2-sol": "medium"}
+
+
 def adapter_for(model: str, effort: str):
+    if effort == "default":
+        effort = DEFAULT_EFFORT.get(model, "medium")
     if model.startswith("claude"):
         from receipts.adapters.anthropic_adapter import AnthropicAdapter
         return AnthropicAdapter(model, effort)
@@ -75,7 +82,7 @@ async def main() -> None:
     ap.add_argument("--cells", nargs="+", default=[c.name for c in CELLS])
     ap.add_argument("--families", nargs="+", default=list(FAMILIES))
     ap.add_argument("--seeds", nargs="+", type=int, default=list(range(10)))
-    ap.add_argument("--effort", default="medium")
+    ap.add_argument("--effort", default="default", help="'default' = each model's documented default")
     ap.add_argument("--concurrency", type=int, default=6, help="per model")
     ap.add_argument("--budget", type=float, default=200.0, help="global USD cap across all runs")
     ap.add_argument("--reserve", type=float, default=3.0, help="stop launching when within this of the cap")

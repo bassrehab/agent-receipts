@@ -8,6 +8,9 @@ guard errs high.
 
 PRICES = {
     "claude-opus-5-6": {"input": 4.00, "cache_write": 5.00, "cache_read": 0.40, "output": 20.00},
+    "claude-fable-5-2": {"input": 8.00, "cache_write": 10.00, "cache_read": 0.80, "output": 40.00},
+    "claude-sonnet-5-6": {"input": 2.00, "cache_write": 2.50, "cache_read": 0.20, "output": 10.00},
+    "gpt-6.2-sol": {"input": 2.00, "cache_write": 2.50, "cache_read": 0.10, "output": 10.00},
     "gpt-6.3-astra": {"input": 8.00, "cache_write": 10.00, "cache_read": 0.40, "output": 40.00},
     # used only by tests
     "fake": {"input": 0.0, "cache_write": 0.0, "cache_read": 0.0, "output": 0.0},
