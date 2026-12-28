@@ -54,7 +54,9 @@ def load(run: str) -> list[dict]:
 
 
 def pct(x):
-    return "n/a" if x is None or (isinstance(x, float) and math.isnan(x)) else f"{100 * x:.0f}%"
+    if x is None or (isinstance(x, float) and math.isnan(x)):
+        return "n/a"
+    return f"{max(0.0, 100 * x):.0f}%"
 
 
 def ci(k, n):
