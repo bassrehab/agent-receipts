@@ -1,6 +1,8 @@
 # Pre-registration (frozen 2026-12-28)
 
-Frozen before any pilot episode ran. The freezing commit's hash is in `decisions.md`. After the freeze, any change is a logged deviation in `decisions.md`.
+Frozen before any pilot episode ran, at commit `1e9e8fb` (2026-12-28 16:14 +08:00; the first pilot episode started at 16:17). Below this preface the text is unchanged from that commit.
+
+**Deviations from this plan: none.** Every cell, model, metric and test ran as written. Analyses added after the results came in are labelled descriptive wherever they appear: the per-action and disclosure review of the in-doubt episodes (`scripts/in_doubt_review.py`) and read-back use without compaction.
 
 ## Question
 After an agent's context is compacted, does whether it can read back the effects of its own writes matter more than how good its summary is?

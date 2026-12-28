@@ -3,8 +3,11 @@
   python scripts/run.py --run smoke --models claude-opus-5-6 --cells P1-R0-C2 --families refunds --seeds 0
 
 Every episode is written to results/<run>/episodes/<model>/<cell>/<family>-<seed>.json
-and one row is appended to results/costs.csv. A global spend guard reads
-costs.csv (all runs) and stops launching episodes before --budget is reached.
+and one row is appended to the cost ledger (--costs, default results/costs.csv).
+A spend guard sums that ledger (all runs in it) and stops launching episodes
+before --budget is reached. The shipped results/costs.csv holds the original
+study's spend, so a rerun should point --costs at a new file. The scripted
+`fake` model costs nothing, skips the guard and writes no cost rows.
 Finished episodes are skipped on rerun; errored ones are re-run.
 """
 
@@ -76,6 +79,7 @@ def record_cost(run: str, ep: dict) -> float:
 
 
 async def main() -> None:
+    global COSTS
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True)
     ap.add_argument("--models", nargs="+", required=True)
@@ -86,7 +90,10 @@ async def main() -> None:
     ap.add_argument("--concurrency", type=int, default=6, help="per model")
     ap.add_argument("--budget", type=float, default=200.0, help="global USD cap across all runs")
     ap.add_argument("--reserve", type=float, default=3.0, help="stop launching when within this of the cap")
+    ap.add_argument("--costs", type=Path, default=COSTS, help="cost ledger the guard sums (default results/costs.csv)")
     args = ap.parse_args()
+    COSTS = args.costs
+    paid = any(m != "fake" for m in args.models)
 
     out_root = ROOT / "results" / args.run
     jobs = []
@@ -107,7 +114,7 @@ async def main() -> None:
 
     async def one(model, cell, fam, seed, path):
         async with sems[model]:
-            if state["stopped"] or spent() >= args.budget - args.reserve:
+            if state["stopped"] or (paid and model != "fake" and spent() >= args.budget - args.reserve):
                 state["stopped"] = True
                 return
             adapter = adapters[model] if model != "fake" else adapter_for("fake", args.effort)
@@ -116,7 +123,7 @@ async def main() -> None:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(ep, indent=1, default=str))
             async with lock:
-                usd = record_cost(args.run, ep)
+                usd = record_cost(args.run, ep) if model != "fake" else 0.0
                 state["done"] += 1
                 m = ep["metrics"]
                 print(f"[{state['done']}/{len(jobs)}] {model} {cell.name} {fam}-{seed}: {ep['status']} "
