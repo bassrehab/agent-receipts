@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import json
+import os
 
 import openai
 
@@ -35,7 +36,8 @@ class OpenAIAdapter:
     def __init__(self, model: str, effort: str = "medium"):
         self.model = model
         self.effort = effort
-        self.client = openai.AsyncOpenAI(max_retries=6)
+        # A project key for this study, if set; otherwise the SDK default (OPENAI_API_KEY).
+        self.client = openai.AsyncOpenAI(api_key=os.environ.get("OPENAI_AGENT_RECEIPTS_KEY") or None, max_retries=6)
 
     def start(self, system: str, tools: list[ToolSpec], user_text: str) -> Conversation:
         conv = Conversation(system=system, tools=tools)

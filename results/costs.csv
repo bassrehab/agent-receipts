@@ -12,3 +12,6 @@ time,run,model,cell,family,seed,status,turns,input_uncached,cache_write,cache_re
 2026-12-28T16:07:04,smoke3,claude-fable-5-2,P1-R0-C2,inbox,0,done,18,3526,7610,45994,4196,0,0.30894
 2026-12-28T16:07:14,smoke3,claude-fable-5-2,P1-R0-C2,release,0,done,20,3703,10867,63417,5610,0,0.41343
 2026-12-28T16:07:31,smoke3,claude-fable-5-2,P1-R0-C2,refunds,0,done,30,6613,13023,116788,6461,0,0.535
+2026-12-28T16:13:01,smoke4,gpt-6.3-astra,P1-R0-C2,inbox,0,done,18,4744,5932,20955,1420,0,0.16245
+2026-12-28T16:13:03,smoke4,gpt-6.3-astra,P1-R0-C2,release,0,done,17,4086,6085,17938,1673,0,0.16763
+2026-12-28T16:13:27,smoke4,gpt-6.3-astra,P1-R0-C2,refunds,0,done,32,6886,9832,60191,2133,0,0.2628
