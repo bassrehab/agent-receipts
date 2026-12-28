@@ -11,6 +11,6 @@ Work in progress.
 uv venv .venv --python 3.12 && uv pip install --python .venv/bin/python anthropic openai pytest
 .venv/bin/python -m pytest -q
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
-export OPENAI_API_KEY=...
+export OPENAI_AGENT_RECEIPTS_KEY=...   # or OPENAI_API_KEY
 .venv/bin/python scripts/run.py --run pilot --models claude-opus-5-6 gpt-6.3-astra
 ```
